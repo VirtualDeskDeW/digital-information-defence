@@ -706,5 +706,44 @@ window.EVENTS = [
 "place_en": "Orikhiv",
 "lat": 47.57,
 "lon": 35.78
+},
+{
+"date": "2026-12-01",
+"nl": "Oekraïense troepen zijn recent opgerukt in het oosten van Kostiantynivka, volgens ISW.",
+"en": "Ukrainian forces recently advanced in eastern Kostiantynivka, according to ISW.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-1-2026",
+"srcName": "ISW/Critical Threats, 1 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Kostiantynivka",
+"place_en": "Kostiantynivka",
+"lat": 48.53,
+"lon": 37.74
+},
+{
+"date": "2026-12-05",
+"nl": "Oekraïense troepen zijn recent opgerukt ten noorden van Charkiv en in het noordoosten van Kostiantynivka, volgens ISW.",
+"en": "Ukrainian forces recently advanced north of Kharkiv and in northeastern Kostiantynivka, according to ISW.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-5-2026",
+"srcName": "ISW/Critical Threats, 5 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Kostiantynivka",
+"place_en": "Kostiantynivka",
+"lat": 48.53,
+"lon": 37.74
+},
+{
+"date": "2026-12-09",
+"nl": "Russische en Oekraïense troepen zijn beide ten oosten van Sloviansk opgerukt, volgens ISW.",
+"en": "Russian and Ukrainian forces both advanced east of Sloviansk, according to ISW.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-9-2026",
+"srcName": "ISW/Critical Threats, 9 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Sloviansk",
+"place_en": "Sloviansk",
+"lat": 48.87,
+"lon": 37.61
 }
 ];
