@@ -17,6 +17,7 @@
   const group = L.layerGroup().addTo(map);
   window.osmDraw = () => {
     group.clearLayers();
+    if (window.osmDrawFront) window.osmDrawFront();
     const A = window.mapApi;
     Object.entries(A.places()).forEach(([nl, p]) => {
       const e0 = p.items[p.items.length - 1];
@@ -37,23 +38,32 @@
     "multi": { nl: "meerdere bronnen", en: "multiple sources" },
   };
   const frontGroup = L.layerGroup().addTo(map);
-  (window.EVENTS || []).filter((e) => e.kind === "front" && e.lat != null && e.lon != null).forEach((e) => {
-    const st = STATUS[e.status] || { nl: e.status, en: e.status };
+  const drawFront = () => {
+    frontGroup.clearLayers();
     const en = A_lang() === "en";
-    const text = en ? e.en : e.nl;
-    const status = en ? st.en : st.nl;
-    const date = e.date;
-    const html = `<div class="fp"><strong>${date}</strong> · ${status}<br>${text}<br>` +
-      `<a href="${e.src}" target="_blank" rel="noopener">${e.srcName}</a></div>`;
-    L.circleMarker([e.lat, e.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#e67e22", fillOpacity: 0.9 })
-      .bindPopup(html)
-      .bindTooltip(`${date} · ${en ? "front (estimated from news)" : "front (geschat op basis van nieuws)"}`)
-      .addTo(frontGroup);
-  });
+    (window.EVENTS || []).filter((e) => e.kind === "front" && e.lat != null && e.lon != null).forEach((e) => {
+      const st = STATUS[e.status] || { nl: e.status, en: e.status };
+      const text = en ? e.en : e.nl;
+      const status = en ? st.en : st.nl;
+      const date = e.date;
+      const html = `<div class="fp"><strong>${date}</strong> · ${status}<br>${text}<br>` +
+        `<a href="${e.src}" target="_blank" rel="noopener">${e.srcName}</a></div>`;
+      L.circleMarker([e.lat, e.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#e67e22", fillOpacity: 0.9 })
+        .bindPopup(html)
+        .bindTooltip(`${date} · ${en ? "front (estimated from news)" : "front (geschat op basis van nieuws)"}`)
+        .addTo(frontGroup);
+    });
+    const d = document.querySelector(".front-legend");
+    if (d) d.innerHTML = en
+      ? "<span class='dot'></span> Front markers: estimated from news"
+      : "<span class='dot'></span> Frontmarkeringen: geschat op basis van nieuws";
+  };
+  window.osmDrawFront = drawFront;
+  drawFront();
   const legend = L.control({ position: "bottomleft" });
   legend.onAdd = () => {
     const d = L.DomUtil.create("div", "front-legend");
-    d.innerHTML = "<span class='dot'></span> Frontmarkeringen: geschat op basis van nieuws / front markers: estimated from news";
+    d.innerHTML = "<span class='dot'></span> Frontmarkeringen: geschat op basis van nieuws";
     return d;
   };
   legend.addTo(map);
