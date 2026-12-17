@@ -5,8 +5,15 @@
   const map = L.map("map", { scrollWheelZoom: false, worldCopyJump: true }).setView([48.5, 32.0], 5);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 10,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-bijdragers',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-bijdragers · landsgrenzen <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>',
   }).addTo(map);
+  // Landsgrenzen uit Natural Earth (publiek domein), als schematische laag boven de basiskaart.
+  if (window.NE_COUNTRIES) {
+    L.geoJSON(window.NE_COUNTRIES, {
+      interactive: false,
+      style: { color: "#2c3e50", weight: 1, fillOpacity: 0, opacity: 0.8 },
+    }).addTo(map);
+  }
   const group = L.layerGroup().addTo(map);
   window.osmDraw = () => {
     group.clearLayers();
