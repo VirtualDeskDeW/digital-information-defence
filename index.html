@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Information Defence</title>
@@ -58,7 +59,7 @@
           <button type="button" id="z-out" data-ta="zOut" aria-label="Uitzoomen">−</button>
           <button type="button" id="z-reset" data-ta="zReset" aria-label="Hele kaart">⤢</button>
         </div>
-        <svg id="map" role="img" aria-labelledby="map-title"><title id="map-title">Schematische kaart van Oekraïne en buurlanden met gebeurtenissen</title></svg>
+        <div id="map" role="region" aria-label="Kaart van Oekraïne met gebeurtenissen" style="height:min(70vh,520px);width:100%"></div>
       </div>
       <div id="map-detail" class="detail" aria-live="polite">
         <p class="hint" data-t="mapHint">Kies een punt op de kaart om de gebeurtenis en de bron te zien.</p>
@@ -270,7 +271,9 @@
 <script src="js/data.js"></script>
 <script src="js/history.js"></script>
 <script src="js/feed.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/app.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/osm-map.js"></script>
 </body>
 </html>
