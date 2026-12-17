@@ -745,5 +745,31 @@ window.EVENTS = [
 "place_en": "Sloviansk",
 "lat": 48.87,
 "lon": 37.61
+},
+{
+"date": "2026-12-14",
+"nl": "Russische troepen zijn opgerukt in het gebied van Hulyaipole en Orikhiv, volgens ISW.",
+"en": "Russian forces advanced in the Huliaipole and Orikhiv areas, according to ISW.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-14-2026",
+"srcName": "ISW/Critical Threats, 14 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Hulyaipole",
+"place_en": "Huliaipole",
+"lat": 47.66,
+"lon": 36.27
+},
+{
+"date": "2026-12-15",
+"nl": "Russische troepen zijn recent opgerukt ten zuiden van Dobropillia, volgens ISW.",
+"en": "Russian forces recently advanced south of Dobropillia, according to ISW.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-15-2026",
+"srcName": "ISW/Critical Threats, 15 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Dobropillia",
+"place_en": "Dobropillia",
+"lat": 48.17,
+"lon": 37.18
 }
 ];
