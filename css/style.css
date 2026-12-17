@@ -283,3 +283,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .vbody b{font-size:16px;margin-bottom:6px}
 .vbody small{display:block;line-height:1.5}
 .vid:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+
+/* Frontmarkeringen op de kaart (geschat op basis van nieuws) */
+.front-legend { background: rgba(255,255,255,.92); padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+.front-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #e67e22; margin-right: 4px; vertical-align: middle; }
+.fp { font-size: 13px; line-height: 1.4; max-width: 260px; }
