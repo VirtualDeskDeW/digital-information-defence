@@ -41,7 +41,10 @@
   const drawFront = () => {
     frontGroup.clearLayers();
     const en = A_lang() === "en";
-    (window.EVENTS || []).filter((e) => e.kind === "front" && e.lat != null && e.lon != null).forEach((e) => {
+    // Alleen de kalendermaand van vandaag: na de maand verdwijnen de markeringen van die maand.
+    const now = new Date();
+    const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    (window.EVENTS || []).filter((e) => e.kind === "front" && e.lat != null && e.lon != null && e.date.startsWith(ym)).forEach((e) => {
       const st = STATUS[e.status] || { nl: e.status, en: e.status };
       const text = en ? e.en : e.nl;
       const status = en ? st.en : st.nl;
