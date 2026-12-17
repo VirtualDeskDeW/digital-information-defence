@@ -615,5 +615,44 @@ window.EVENTS = [
 "srcName": "Al Jazeera, 14 dec",
 "status": "partly-checked",
 "kind": "politics"
+},
+{
+"date": "2026-12-13",
+"nl": "Oekraïense troepen zijn recent opgerukt in het noordoosten van Kostiantynivka, volgens geolokaliseerde beelden van 12 december.",
+"en": "Ukrainian forces recently advanced in northeastern Kostiantynivka, according to geolocated footage published on 12 December.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-13-2026",
+"srcName": "ISW/Critical Threats, 13 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Kostiantynivka",
+"place_en": "Kostiantynivka",
+"lat": 48.53,
+"lon": 37.74
+},
+{
+"date": "2026-12-09",
+"nl": "Gerasimov meldt aan Poetin dat Russische troepen Orikhiv hebben veroverd. ISW ziet Russische troepen op ongeveer 4,5 km van de zuidrand; de claim is niet bevestigd.",
+"en": "Gerasimov tells Putin that Russian forces seized Orikhiv. ISW sees Russian forces about 4.5 km from its southern outskirts; the claim is not confirmed.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-9-2026",
+"srcName": "ISW/Critical Threats, 9 dec",
+"status": "one-side-estimate",
+"kind": "front",
+"place_nl": "Orikhiv",
+"place_en": "Orikhiv",
+"lat": 47.57,
+"lon": 35.78
+},
+{
+"date": "2026-12-12",
+"nl": "Volgens een Oekraïense waarnemer, gemeld door ISW, heeft Oekraïne de Russische infanteriegroepen die in Orikhiv waren doorgedrongen opgeruimd.",
+"en": "According to a Ukrainian observer, cited by ISW, Ukraine has cleared the Russian infantry groups that had infiltrated Orikhiv.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-12-2026",
+"srcName": "ISW/Critical Threats, 12 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Orikhiv",
+"place_en": "Orikhiv",
+"lat": 47.57,
+"lon": 35.78
 }
 ];
