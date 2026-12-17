@@ -206,8 +206,6 @@ const places = {};
 ev.forEach((e) => { if (e.lat != null) (places[e.place_nl] = places[e.place_nl] || { lat: e.lat, lon: e.lon, items: [] }).items.push(e); });
 
 function drawMap() {
-  if (!window.osmDraw) return;
-  return window.osmDraw();
   const svg = document.getElementById("map");
   svg.setAttribute("viewBox", svg.dataset.vb || `0 0 ${M.w} ${M.h}`);
   const cls = { UKR: "c ua", RUS: "c ru", BLR: "c by" };
@@ -305,7 +303,6 @@ const pick = (e) => {
   document.getElementById("tl-list").addEventListener(t, pick);
 });
 
-window.mapApi = { places: () => places, selected: () => place, lang: () => lang, showPlace };
 drawMonths(); drawList(); drawLive(); drawMap();
 window.__app = { T };
 }
