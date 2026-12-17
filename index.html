@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Information Defence</title>
+<meta name="claude:search" content="Tweetalige situatiepagina over de oorlog in Oekraïne in 2026, in de stijl van een situatiekaart. Een schematische kaart toont gebeurtenissen per plaats; een tijdlijn per maand, cijfers met bronnen en een uitleg van de controle staan eronder. Elk feit heeft een klikbare bron en een controlestatus. Ook: conflict tracker, war map, situation dashboard.">
+<meta name="description" content="Informatie over de oorlog in Oekraïne in 2026, met bron en controlestatus bij elk feit. Information on the war in Ukraine in 2026, with a source and check status for every fact.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#kaart">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 12.6 12 15 7-2.4 12-7.5 12-15V7z" fill="#0057b7" stroke="#fff" stroke-width="2"/><path d="M4 16h24c-.6 6.6-5.3 11.4-12 14-6.7-2.6-11.4-7.4-12-14z" fill="#ffd500"/></svg>
+    <span>Digital Information Defence</span>
+  </a>
+  <nav class="scroll" aria-label="Menu">
+    <a href="#kaart" data-t="navMap">Kaart</a>
+    <a href="#live" data-t="navLive">Live</a>
+    <a href="#cijfers" data-t="navFig">Cijfers</a>
+    <a href="#tijdlijn" data-t="navTl">Tijdlijn</a>
+    <a href="#nieuws" data-t="navNews">Nieuws</a>
+    <a href="#videos" data-t="navVid">Video's</a>
+    <a href="#luisteren" data-t="navPod">Luisteren</a>
+    <a href="#bronnen" data-t="navSrc">Bronnen</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Taal / Language">
+    <button type="button" id="lang-nl" data-lang-btn="nl" aria-pressed="true">NL</button>
+    <button type="button" id="lang-en" data-lang-btn="en" aria-pressed="false">EN</button>
+  </div>
+  <details class="menu">
+    <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+    <div class="menu-pop">
+      <a href="#over" data-t="mOver">Over deze site</a>
+      <a href="#bronnen" data-t="mSrc">Hoe ik controleer</a>
+      <a href="#faq" data-t="mFaq">Veelgestelde vragen</a>
+      <a href="#privacy" data-t="mPriv">Privacyverklaring</a>
+    </div>
+  </details>
+</header>
+
+<main>
+  <section id="kaart" class="band hero">
+    <div class="intro">
+      <p class="stamp" data-t="stamp">Stand van zaken: 17 december 2026</p>
+      <h1 data-t="h1">Oorlog in Oekraïne, 2026: wat de bronnen zeggen</h1>
+      <p class="lead" data-t="lead">Informatie voor de vrije wereld. Elk feit op deze pagina heeft een bron die je kunt aanklikken, en een label dat zegt hoe goed het is gecontroleerd.</p>
+      <ul class="now">
+        <li><b>11 dec</b><span data-t="now1">Volgens ISW rukte geen van beide partijen op. Russische veroveringsclaims bij Orikhiv zijn niet bevestigd.</span></li>
+        <li><b>31 dec – 2 jan</b><span data-t="now2">Nieuwjaarsbestand afgesproken. Een extra pauze op 24-26 december geldt alleen als beide kanten meedoen.</span></li>
+        <li><b>8.100 / 83 km²</b><span data-t="now3">Russische claim van veroverd gebied in 2026, tegenover de ISW-schatting.</span></li>
+      </ul>
+    </div>
+    <figure class="map-card">
+      <div class="map-wrap">
+        <div class="zoom" role="group">
+          <button type="button" id="z-in" data-ta="zIn" aria-label="Inzoomen">+</button>
+          <button type="button" id="z-out" data-ta="zOut" aria-label="Uitzoomen">−</button>
+          <button type="button" id="z-reset" data-ta="zReset" aria-label="Hele kaart">⤢</button>
+        </div>
+        <svg id="map" role="img" aria-labelledby="map-title"><title id="map-title">Schematische kaart van Oekraïne en buurlanden met gebeurtenissen</title></svg>
+      </div>
+      <div id="map-detail" class="detail" aria-live="polite">
+        <p class="hint" data-t="mapHint">Kies een punt op de kaart om de gebeurtenis en de bron te zien.</p>
+      </div>
+      <figcaption data-t="mapNote">Schematisch: grenzen van Natural Earth, plaatsen bij benadering. Geen frontlijn en geen bezet gebied, want daar heb ik geen eigen bron voor.</figcaption>
+    </figure>
+  </section>
+
+  <section id="live" class="band live">
+    <div class="tl-head">
+      <h2 data-t="liveH">Laatste koppen</h2>
+      <p class="count" id="live-upd"></p>
+    </div>
+    <p class="sub" data-t="liveSub">Koppen over Oekraïne en Rusland van nieuwssites in Nederland, Duitsland, het Verenigd Koninkrijk en daarbuiten, automatisch verzameld. Deze koppen zijn niet door mij gecontroleerd: klik door naar de bron.</p>
+    <ul id="live-list" class="live-list"></ul>
+  </section>
+
+  <section id="cijfers" class="band figs">
+    <h2 data-t="figH">Claims tegenover onafhankelijke schattingen</h2>
+    <p class="sub" data-t="figSub">Partijen in een oorlog geven hun eigen cijfers. Hier staan ze naast schattingen van ISW, een denktank die alleen openbare, gecontroleerde beelden gebruikt.</p>
+    <div class="cmp">
+      <article>
+        <h3 data-t="c1h">Veroverd gebied door Rusland in 2026</h3>
+        <div class="row"><span data-t="c1a">Russische claim</span><i style="--w:100%" class="red"></i><b>8.100 km²</b></div>
+        <div class="row"><span data-t="c1b">ISW-schatting</span><i style="--w:1.02%" class="blue"></i><b>83 km²</b></div>
+        <p class="src"><a href="https://www.aljazeera.com/news/2026/12/11/putin-claims-ukraine-conquests-as-cia-chief-says-russias-not-doing-well" target="_blank" rel="noopener">Al Jazeera, 11 dec 2026</a> <span class="tag one" data-t="stOne">één partij</span></p>
+      </article>
+      <article>
+        <h3 data-t="c2h">Russische winst, eerste halfjaar (ISW)</h3>
+        <div class="row"><span>2025</span><i style="--w:100%" class="grey"></i><b>2.190 km²</b></div>
+        <div class="row"><span>2026</span><i style="--w:28.4%" class="blue"></i><b>622 km²</b></div>
+        <p class="src"><a href="https://www.aljazeera.com/news/2026/7/3/russian-advance-collapses-in-ukraine-as-anxiety-rises-in-moscow" target="_blank" rel="noopener">Al Jazeera, 3 jul 2026</a> <span class="tag isw">ISW</span></p>
+      </article>
+      <article>
+        <h3 data-t="c3h">Russische verliezen in juni 2026</h3>
+        <div class="row"><span data-t="c3a">Oekraïense schatting</span><i style="--w:100%" class="red"></i><b>39.490</b></div>
+        <div class="row"><span data-t="c3b">Werving per maand</span><i style="--w:68.4%" class="grey"></i><b>24.000–30.000</b></div>
+        <p class="src"><a href="https://www.aljazeera.com/news/2026/7/3/russian-advance-collapses-in-ukraine-as-anxiety-rises-in-moscow" target="_blank" rel="noopener">Al Jazeera, 3 jul 2026</a> <span class="tag one" data-t="stOne">één partij</span></p>
+        <p class="warn" data-t="c3w">Let op: de kop van Al Jazeera zegt "40.000 doden", maar de tekst spreekt van verliezen (doden, gewonden en vermisten).</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="videos" class="band">
+    <h2 data-t="vidH">Video's</h2>
+    <p class="sub" data-t="vidSub"></p>
+    <div class="vid-grid">
+      <a class="vid" href="https://www.youtube.com/@NOS" target="_blank" rel="noopener">
+        <span class="thumb" style="--c1:#e4002b;--c2:#7a0016" aria-hidden="true"><span class="ch">NOS</span><span class="cc">NL</span><span class="play"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="tt" data-t="vt1">Journaal en uitleg</span></span>
+        <span class="vbody"><b>NOS</b><small data-t="vid1">Korte nieuwsvideo's uit het NOS Journaal en NOS op 3, met uitleg over de oorlog en wat die betekent voor Nederland. Nederlandstalig.</small></span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/@dwnews" target="_blank" rel="noopener">
+        <span class="thumb" style="--c1:#05a3e0;--c2:#003a6c" aria-hidden="true"><span class="ch">DW News</span><span class="cc">DE</span><span class="play"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="tt" data-t="vt2">Reportages van het front</span></span>
+        <span class="vbody"><b>DW News</b><small data-t="vid2">Engelstalige reportages, interviews en analyses van de Duitse publieke omroep, vaak met correspondenten in Oekraïne en Rusland.</small></span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/@BBCNews" target="_blank" rel="noopener">
+        <span class="thumb" style="--c1:#bb1919;--c2:#3d0a0a" aria-hidden="true"><span class="ch">BBC News</span><span class="cc">UK</span><span class="play"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="tt" data-t="vt3">Nieuws en achtergrond</span></span>
+        <span class="vbody"><b>BBC News</b><small data-t="vid3">Nieuws, achtergrondverhalen en analyses van de BBC, waaronder BBC Verify, dat beelden en claims uit de oorlog natrekt.</small></span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/@NATO" target="_blank" rel="noopener">
+        <span class="thumb" style="--c1:#004990;--c2:#001a3d" aria-hidden="true"><span class="ch">NATO</span><span class="cc">INT</span><span class="play"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="tt" data-t="vt4">Toppen en persconferenties</span></span>
+        <span class="vbody"><b>NATO</b><small data-t="vid4">Persconferenties van de secretaris-generaal, NAVO-toppen en verklaringen over de steun aan Oekraïne. Dit is de eigen stem van de NAVO, geen onafhankelijk nieuws.</small></span>
+      </a>
+      <a class="vid" href="https://www.president.gov.ua/en/news/speeches" target="_blank" rel="noopener">
+        <span class="thumb" style="--c1:#0057b7;--c2:#1b2f5e" aria-hidden="true"><span class="ch">President of Ukraine</span><span class="cc">UA</span><span class="play"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="tt" data-t="vt5">Toespraken van Zelensky</span></span>
+        <span class="vbody"><b>President of Ukraine</b><small data-t="vid5">De dagelijkse videotoespraken en officiële verklaringen van president Zelensky. Dit is de stem van één partij in de oorlog.</small></span>
+      </a>
+      <a class="vid" href="https://webtv.un.org/" target="_blank" rel="noopener">
+        <span class="thumb" style="--c1:#009edb;--c2:#00405a" aria-hidden="true"><span class="ch">UN Web TV</span><span class="cc">VN</span><span class="play"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="tt" data-t="vt6">Veiligheidsraad en G20</span></span>
+        <span class="vbody"><b>UN Web TV</b><small data-t="vid6">Live en opgenomen vergaderingen van de VN, zoals de Veiligheidsraad en de Algemene Vergadering, plus toespraken van wereldleiders.</small></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="tijdlijn" class="band tl">
+    <div class="tl-head">
+      <h2><span data-t="tlH">Tijdlijn</span> <span id="tl-year">2026</span></h2>
+      <p class="count"><b id="tl-count">0</b> <span data-t="tlCount">gebeurtenissen met bron</span></p>
+    </div>
+    <div class="years" id="years" role="group" aria-label="Jaar"></div>
+    <div class="months scroll" id="months" role="group" aria-label="Maand"></div>
+    <p class="gap" id="tl-ref" hidden data-t="tlRef">Voor 2022 tot en met 2025 staan hier de belangrijkste gebeurtenissen. Ik vul deze jaren maand voor maand aan met nieuwsbronnen.</p>
+    <p class="gap" id="tl-gap" hidden data-t="tlGap">Voor augustus 2026 kon ik geen bron lezen. Deze maand is nog leeg.</p>
+    <ol id="tl-list"></ol>
+  </section>
+
+  <section id="nieuws" class="band news">
+    <h2 data-t="newsH">Nieuws per land</h2>
+    <p class="sub" data-t="newsSub">Met deze media plaats en controleer ik nieuws. Een feit krijgt het label 'meerdere bronnen' als minstens twee onafhankelijke media het melden.</p>
+    <div class="outlets">
+      <div><h3 data-t="nlH">Nederland</h3><ul><li><a href="https://nos.nl/" target="_blank" rel="noopener">NOS</a></li><li><a href="https://www.nrc.nl/" target="_blank" rel="noopener">NRC</a></li><li><a href="https://www.volkskrant.nl/" target="_blank" rel="noopener">de Volkskrant</a></li></ul></div>
+      <div><h3 data-t="deH">Duitsland</h3><ul><li><a href="https://www.tagesschau.de/" target="_blank" rel="noopener">Tagesschau</a></li><li><a href="https://www.spiegel.de/" target="_blank" rel="noopener">Der Spiegel</a></li><li><a href="https://www.dw.com/" target="_blank" rel="noopener">Deutsche Welle</a></li></ul></div>
+      <div><h3 data-t="ukH">Verenigd Koninkrijk</h3><ul><li><a href="https://www.bbc.com/news" target="_blank" rel="noopener">BBC News</a></li><li><a href="https://www.theguardian.com/" target="_blank" rel="noopener">The Guardian</a></li><li><a href="https://www.telegraph.co.uk/" target="_blank" rel="noopener">The Telegraph</a></li><li><a href="https://www.channel4.com/news" target="_blank" rel="noopener">Channel 4 News</a></li></ul></div>
+      <div><h3 data-t="intH">Internationaal</h3><ul><li><a href="https://kyivindependent.com/" target="_blank" rel="noopener">Kyiv Independent</a></li><li><a href="https://meduza.io/en" target="_blank" rel="noopener">Meduza</a></li><li><a href="https://www.aljazeera.com/" target="_blank" rel="noopener">Al Jazeera</a></li></ul></div>
+    </div>
+  </section>
+
+
+  <section id="luisteren" class="band pods">
+    <h2 data-t="podH">Luisteren</h2>
+    <p class="sub" data-t="podSub">Podcasts die de oorlog volgen. Ik verwijs ernaar; de inhoud is van de makers.</p>
+<div class="pod-grid">
+    <article class="pod">
+      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffd500"/><rect x="26" y="12" width="12" height="24" rx="6" fill="#0057b7"/><path d="M19 30a13 13 0 0 0 26 0M32 43v9M24 52h16" stroke="#0057b7" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      <div>
+        <h3>Ukraine: The Latest <small>The Telegraph · EN</small></h3>
+        <p data-t="pod1">Dagelijkse podcast van The Telegraph over de oorlog, met verslaggevers ter plaatse en analisten.</p>
+        <p class="links"><a href="https://podcasts.apple.com/us/podcast/ukraine-the-latest/id1612424182" target="_blank" rel="noopener">Apple Podcasts</a> <a href="https://shows.acast.com/ukraine-the-latest/about" target="_blank" rel="noopener">Acast</a> <a href="https://pocketcasts.com/podcasts/24275080-7c48-013a-d7c8-0acc26574db2" target="_blank" rel="noopener">Pocket Casts</a></p>
+      </div>
+    </article>
+    <article class="pod">
+      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffd500"/><rect x="26" y="12" width="12" height="24" rx="6" fill="#0057b7"/><path d="M19 30a13 13 0 0 0 26 0M32 43v9M24 52h16" stroke="#0057b7" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      <div>
+        <h3>The Russia Contingency <small>War on the Rocks · Michael Kofman · EN</small></h3>
+        <p data-t="pod2">Militaire analyse van de oorlog door Rusland-expert Michael Kofman.</p>
+        <p class="links"><a href="https://warontherocks.com/?p=48818" target="_blank" rel="noopener">War on the Rocks</a></p>
+      </div>
+    </article>
+    <article class="pod">
+      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffd500"/><rect x="26" y="12" width="12" height="24" rx="6" fill="#0057b7"/><path d="M19 30a13 13 0 0 0 26 0M32 43v9M24 52h16" stroke="#0057b7" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      <div>
+        <h3>Kyiv Post Talks <small>Kyiv Post · EN</small></h3>
+        <p data-t="pod3">Gesprekken vanuit Oekraïne over de oorlog, politiek en samenleving.</p>
+        <p class="links"><a href="https://podcasts.apple.com/us/podcast/id1733022515" target="_blank" rel="noopener">Apple Podcasts</a></p>
+      </div>
+    </article>
+    <article class="pod">
+      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffd500"/><rect x="26" y="12" width="12" height="24" rx="6" fill="#0057b7"/><path d="M19 30a13 13 0 0 0 26 0M32 43v9M24 52h16" stroke="#0057b7" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      <div>
+        <h3>De Alliantie <small>BNR · NL</small></h3>
+        <p data-t="pod4">Nederlandse podcast over defensie en veiligheid, met analisten van onder meer HCSS.</p>
+        <p class="links"><a href="https://iheart.com/podcast/106366192" target="_blank" rel="noopener" data-t="listen">Luister</a></p>
+      </div>
+    </article>
+    <article class="pod">
+      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffd500"/><rect x="26" y="12" width="12" height="24" rx="6" fill="#0057b7"/><path d="M19 30a13 13 0 0 0 26 0M32 43v9M24 52h16" stroke="#0057b7" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      <div>
+        <h3>Was tun, Herr General? <small>MDR · DE</small></h3>
+        <p data-t="pod5">Duitse podcast over de oorlog in Oekraïne, met een oud-generaal als vaste gast.</p>
+        <p class="links"><a href="https://tunein.com/podcasts/News/Was-tun-Herr-General---Der-Podcast-zum-Ukraine-Krieg-p1856043/" target="_blank" rel="noopener">TuneIn</a></p>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section id="bronnen" class="band src-band">
+    <h2 data-t="srcH">Hoe ik controleer</h2>
+    <div class="legend">
+      <div><span class="tag multi" data-t="stMulti">meerdere bronnen</span><p data-t="lgMulti">Minstens twee onafhankelijke nieuwsmedia melden hetzelfde. Ik heb de koppen vergeleken; verschillen in cijfers staan erbij.</p></div>
+      <div><span class="tag news" data-t="stNews">één nieuwsbron</span><p data-t="lgNews">Eén nieuwsmedium meldt het, vaak op basis van lokale autoriteiten. Nog niet door een tweede medium bevestigd.</p></div>
+      <div><span class="tag isw">ISW</span><p data-t="lgIsw">De enige bron is ISW / Critical Threats. Dat is een Amerikaanse denktank die openbare beelden controleert, maar het blijft één bron.</p></div>
+      <div><span class="tag part" data-t="stPart">deels</span><p data-t="lgPart">De bron noemt een nieuwsmedium of instantie (zoals Reuters of de IAEA), maar zonder link. Die tweede bron heb ik niet zelf gelezen.</p></div>
+      <div><span class="tag ref" data-t="stRef">naslagwerk</span><p data-t="lgRef">Voor 2022-2025: een kerngebeurtenis met een link naar een naslagartikel (Wikipedia) met verdere bronnen. Nog niet per dag tegen nieuwsmedia gecontroleerd.</p></div>
+      <div><span class="tag one" data-t="stOne">één partij</span><p data-t="lgOne">Een cijfer of claim van één kant in de oorlog. Niet onafhankelijk bevestigd.</p></div>
+    </div>
+    <div class="facts">
+      <p><b>0</b><span data-t="xNote">gebeurtenissen zijn tegen X (Twitter) gecontroleerd. Mijn zoekopdrachten gaven geen X-posts terug.</span></p>
+      <p><b>1</b><span data-t="augNote">maand ontbreekt: augustus 2026. De ISW-pagina gaf een fout.</span></p>
+    </div>
+    <h3 data-t="refH">Verwijzingen</h3>
+    <ul class="refs">
+      <li><a href="https://www.criticalthreats.org/" target="_blank" rel="noopener">ISW / Critical Threats</a> <span data-t="refIsw">dagelijkse analyses, de hoofdbron van de tijdlijn</span></li>
+      <li><a href="https://www.aljazeera.com/" target="_blank" rel="noopener">Al Jazeera</a> <span data-t="refAj">nieuws en cijfers</span></li>
+      <li><a href="https://liveuamap.com/" target="_blank" rel="noopener">LiveUAMap</a> · <a href="https://deepstatemap.live/" target="_blank" rel="noopener">DeepStateMap</a> <span data-t="refLiveua">LiveUAMap mag ik met verwijzing gebruiken (hun voorwaarden). DeepStateMap alleen citeren: hun voorwaarden zijn onduidelijk over hergebruik van data.</span></li>
+      <li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> <span data-t="refNe">landsgrenzen van de kaart (publiek domein)</span></li>
+    </ul>
+  </section>
+
+  <div class="band info-wrap">
+  <section id="over" class="info-card">
+    <h2 data-t="overH">Over deze site</h2>
+    <p data-t="overP">Digital Information Defence verzamelt openbaar nieuws over de oorlog van Rusland tegen Oekraïne sinds 1 januari 2026, in het Nederlands en Engels. Elk feit heeft een link naar de bron en een label dat zegt hoe goed het gecontroleerd is. Plaatsnamen staan er in hun Oekraïense vorm, zoals Kyiv, Kharkiv en Odesa.</p>
+  </section>
+
+  <section id="faq" class="info-card">
+    <h2 data-t="faqH">Veelgestelde vragen</h2>
+    <details><summary data-t="q1">Waar komt de informatie vandaan?</summary><p data-t="a1">Van openbare nieuwsmedia (zoals NOS, BBC, Tagesschau en Al Jazeera) en van ISW. Bij elk bericht staat de link naar de bron.</p></details>
+    <details><summary data-t="q2">Waarom staat er geen frontlijn op de kaart?</summary><p data-t="a2">Daarvoor heb ik geen eigen bron die ik mag hergebruiken. De kaart is schematisch: grenzen van Natural Earth, plaatsen bij benadering.</p></details>
+    <details><summary data-t="q3">Waarom Kyiv en niet Kiev?</summary><p data-t="a3">Ik gebruik de Oekraïense namen van plaatsen, niet de Russische. Dat doen ook de meeste Nederlandse en internationale media.</p></details>
+    <details><summary data-t="q4">Hoe vaak wordt de site bijgewerkt?</summary><p data-t="a4">Elke ochtend komt er een gecontroleerde update bij. De lijst met laatste koppen wordt vaker vernieuwd.</p></details>
+    <details><summary data-t="q5">Ik zie een fout. Wat nu?</summary><p data-t="a5">Controleer altijd de bron via de link. Een cijfer met het label "één partij" is een claim van één kant en niet onafhankelijk bevestigd.</p></details>
+  </section>
+
+  <section id="privacy" class="info-card">
+    <h2><span data-t="privH">Privacyverklaring</span> <small class="tag one" data-t="draft">concept</small></h2>
+    <p data-t="priv1">Deze site verzamelt geen persoonsgegevens. Er zijn geen accounts, formulieren, cookies, analytics of advertenties.</p>
+    <p data-t="priv2">De site laadt geen lettertypes, scripts of video's van andere partijen. Pas als je op een link naar een nieuwssite of podcast klikt, ga je naar die partij, en dan geldt hun privacybeleid.</p>
+    <p data-t="priv3">Je taalkeuze (NL of EN) wordt niet opgeslagen. De server waar de site op draait kan zoals elke webserver technische logbestanden bijhouden; dit deel vul ik aan zodra de hosting vaststaat.</p>
+  </section>
+  </div>
+</main>
+
+<footer class="band foot">
+  <a class="brand" href="#kaart"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 12.6 12 15 7-2.4 12-7.5 12-15V7z" fill="#0057b7" stroke="#fff" stroke-width="2"/><path d="M4 16h24c-.6 6.6-5.3 11.4-12 14-6.7-2.6-11.4-7.4-12-14z" fill="#ffd500"/></svg><span>Digital Information Defence</span></a>
+  <p data-t="foot">Informatie voor de vrije wereld. Controleer altijd de bron.</p>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="#over" data-t="mOver">Over deze site</a>
+    <a href="#bronnen" data-t="mSrc">Hoe ik controleer</a>
+    <a href="#faq" data-t="mFaq">Veelgestelde vragen</a>
+    <a href="#privacy" data-t="mPriv">Privacyverklaring</a>
+  </nav>
+  <small>© 2026 Digital Information Defence</small>
+</footer>
+<div id="jump" class="jump">
+  <button type="button" id="j-top" data-ta="toTop" aria-label="Naar boven"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="j-bot" data-ta="toBottom" aria-label="Naar beneden"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/history.js"></script>
+<script src="js/feed.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
