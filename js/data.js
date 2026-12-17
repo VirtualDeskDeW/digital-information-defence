@@ -654,5 +654,57 @@ window.EVENTS = [
 "place_en": "Orikhiv",
 "lat": 47.57,
 "lon": 35.78
+},
+{
+"date": "2026-12-04",
+"nl": "Russische troepen zijn recent opgerukt ten noordwesten van Soemy, volgens ISW.",
+"en": "Russian forces recently advanced northwest of Sumy, according to ISW.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-4-2026",
+"srcName": "ISW/Critical Threats, 4 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Soemy",
+"place_en": "Sumy",
+"lat": 50.91,
+"lon": 34.8
+},
+{
+"date": "2026-12-04",
+"nl": "Oekraïense troepen zijn recent opgerukt ten zuidoosten van Kramatorsk, volgens ISW.",
+"en": "Ukrainian forces recently advanced southeast of Kramatorsk, according to ISW.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-4-2026",
+"srcName": "ISW/Critical Threats, 4 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Kramatorsk",
+"place_en": "Kramatorsk",
+"lat": 48.72,
+"lon": 37.56
+},
+{
+"date": "2026-12-05",
+"nl": "Oekraïense troepen zijn recent opgerukt ten noorden van Charkiv, volgens ISW.",
+"en": "Ukrainian forces recently advanced north of Kharkiv, according to ISW.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-5-2026",
+"srcName": "ISW/Critical Threats, 5 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Charkiv",
+"place_en": "Kharkiv",
+"lat": 49.99,
+"lon": 36.23
+},
+{
+"date": "2026-12-01",
+"nl": "Russische troepen zijn recent opgerukt ten westen van Orikhiv, volgens ISW.",
+"en": "Russian forces recently advanced west of Orikhiv, according to ISW.",
+"src": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-1-2026",
+"srcName": "ISW/Critical Threats, 1 dec",
+"status": "isw-only",
+"kind": "front",
+"place_nl": "Orikhiv",
+"place_en": "Orikhiv",
+"lat": 47.57,
+"lon": 35.78
 }
 ];
